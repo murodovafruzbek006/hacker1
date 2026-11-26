@@ -290,90 +290,73 @@
       </div>
     </section>
 
-    <!-- 2 YouTube Video Slots -->
+    <!-- 2 YouTube Video Slots (HTML ichida doimiy biriktirilgan) -->
     <section class="section" id="videos">
       <div class="section-header">
         <div>
-          <span class="section-kicker">// Video darsliklar (2 ta YouTube joyi)</span>
+          <span class="section-kicker">// Video darsliklar</span>
           <h2 class="section-title">Video Materiallar</h2>
           <p class="section-desc">
-            YouTube’dan olgan 2 ta video linkingizni quyidagi maydonlarga joylang yoki
-            <code>assets/js/app.js</code> faylidagi <code>DEFAULT_VIDEOS</code> ichiga yozib qo‘ying.
+            Tanlangan 2 ta YouTube video darslik (HTML faylning o‘zida doimiy biriktirilgan).
           </p>
         </div>
       </div>
 
       <div class="videos-grid">
-        <!-- VIDEO SLOT 1 -->
-        <!-- 1-VIDEO: assets/js/app.js ichidagi DEFAULT_VIDEOS.video1 ga YouTube linkini qo'yishingiz ham mumkin -->
-        <article class="video-card" data-video-slot="video1">
+        <!-- 1-VIDEO -->
+        <article class="video-card">
           <div class="video-meta">
             <h3>1-Video: Kali Linux &amp; Nmap</h3>
-            <span class="video-slot-badge">YouTube Slot #1</span>
+            <span class="video-slot-badge">Video #1</span>
           </div>
 
           <div class="video-frame-wrap">
-            <div class="video-placeholder" id="placeholder-video1">
-              <div class="play-icon">&#9658;</div>
-              <strong>1-YouTube video linki kutilmoqda</strong>
-              <span>Pastdagi maydonga YouTube linkini joylang</span>
-            </div>
             <iframe
-              id="iframe-video1"
+              src="https://www.youtube.com/embed/CeXdWkuyxMQ"
               title="1-YouTube video"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
               allowfullscreen
-              hidden
             ></iframe>
           </div>
 
-          <div class="video-input-row">
-            <input
-              type="url"
-              id="input-video1"
-              placeholder="https://www.youtube.com/watch?v=..."
-              aria-label="1-YouTube video linki"
-            />
-            <button type="button" class="btn-small" data-save-video="video1">Joylashtirish</button>
-            <button type="button" class="btn-reset" data-clear-video="video1">Tozalash</button>
+          <div class="video-footer">
+            <span class="video-status">Agar lokal fayl (file://) sifatida ochilsa, o‘ngdagi tugma orqali ko‘ring:</span>
+            <a
+              class="btn-small btn-yt-link"
+              href="https://www.youtube.com/watch?v=CeXdWkuyxMQ"
+              target="_blank"
+              rel="noopener noreferrer"
+            >YouTube’da ochish</a>
           </div>
-          <p class="video-status" id="status-video1">Hali link kiritilmagan.</p>
         </article>
 
-        <!-- VIDEO SLOT 2 -->
-        <!-- 2-VIDEO: assets/js/app.js ichidagi DEFAULT_VIDEOS.video2 ga YouTube linkini qo'yishingiz ham mumkin -->
-        <article class="video-card" data-video-slot="video2">
+        <!-- 2-VIDEO -->
+        <article class="video-card">
           <div class="video-meta">
             <h3>2-Video: Whois &amp; OSINT</h3>
-            <span class="video-slot-badge">YouTube Slot #2</span>
+            <span class="video-slot-badge">Video #2</span>
           </div>
 
           <div class="video-frame-wrap">
-            <div class="video-placeholder" id="placeholder-video2">
-              <div class="play-icon">&#9658;</div>
-              <strong>2-YouTube video linki kutilmoqda</strong>
-              <span>Pastdagi maydonga YouTube linkini joylang</span>
-            </div>
             <iframe
-              id="iframe-video2"
+              src="https://www.youtube.com/embed/lN0IYhdhuJs"
               title="2-YouTube video"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
               allowfullscreen
-              hidden
             ></iframe>
           </div>
 
-          <div class="video-input-row">
-            <input
-              type="url"
-              id="input-video2"
-              placeholder="https://youtu.be/..."
-              aria-label="2-YouTube video linki"
-            />
-            <button type="button" class="btn-small" data-save-video="video2">Joylashtirish</button>
-            <button type="button" class="btn-reset" data-clear-video="video2">Tozalash</button>
+          <div class="video-footer">
+            <span class="video-status">Agar lokal fayl (file://) sifatida ochilsa, o‘ngdagi tugma orqali ko‘ring:</span>
+            <a
+              class="btn-small btn-yt-link"
+              href="https://www.youtube.com/watch?v=lN0IYhdhuJs"
+              target="_blank"
+              rel="noopener noreferrer"
+            >YouTube’da ochish</a>
           </div>
-          <p class="video-status" id="status-video2">Hali link kiritilmagan.</p>
         </article>
       </div>
     </section>

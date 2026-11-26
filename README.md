@@ -5,21 +5,14 @@ Kali Linux, Nmap va Whois haqida 2 sahifali statik veb-sayt.
 ## Tuzilishi
 
 - `index.html` — 1-sahifa (nikneym kiritish)
-- `dashboard.html` — 2-sahifa (Kali Linux, Nmap, Whois, rasmlar galereyasi va 2 ta YouTube video joyi)
+- `dashboard.html` — 2-sahifa (Kali Linux, Nmap, Whois, rasmlar galereyasi va HTML ichiga doimiy biriktirilgan 2 ta YouTube video)
 - `assets/css/style.css` — dizayn uslublari
-- `assets/js/app.js` — sahifa mantiqi va `DEFAULT_VIDEOS` sozlamasi
+- `assets/js/app.js` — sahifa mantiqi
 - `assets/images/` — sayt rasmlari
 
-## YouTube videolarni doimiy ulash
+## YouTube videolarini o'zgartirish
 
-`assets/js/app.js` faylidagi `DEFAULT_VIDEOS` ichiga 2 ta YouTube linkini yozing:
-
-```js
-const DEFAULT_VIDEOS = {
-  video1: 'https://www.youtube.com/watch?v=VIDEO_ID_1',
-  video2: 'https://youtu.be/VIDEO_ID_2',
-};
-```
+Videolar foydalanuvchi tomonidan o'zgartirilmasligi uchun to'g'ridan-to'g'ri `dashboard.html` ichidagi `<iframe>` teglarida saqlangan (`CeXdWkuyxMQ` va `lN0IYhdhuJs`). Ularni almashtirish uchun faqat `dashboard.html` dagi tegishli `embed/<VIDEO_ID>` qismini tahrirlang.
 
 ## GitHub va Vercel'ga joylash
 

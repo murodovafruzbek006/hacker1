@@ -1,56 +1,6 @@
-// ============================================================================
-// YOUTUBE VIDEOLAR UCHUN ASOSIY SOZLAMA
-// YouTube linklaringizni kod ichida saqlab qo'ymoqchi bo'lsangiz,
-// quyidagi qo'shtirnoqlar ichiga linkni yozing (masalan: "https://youtu.be/VIDEO_ID"):
-// ============================================================================
-const DEFAULT_VIDEOS = {
-  video1: '', // <-- 1-VIDEO LINKINI SHU YERGA QO'YING
-  video2: '', // <-- 2-VIDEO LINKINI SHU YERGA QO'YING
-};
-
 const STORAGE_KEYS = {
   nickname: 'cyberhub_nickname',
-  video1: 'cyberhub_video1',
-  video2: 'cyberhub_video2',
 };
-
-/**
- * Extracts a safe 11-character YouTube video ID from standard YouTube URLs or IDs.
- */
-function extractYouTubeId(input) {
-  if (!input) return null;
-  const trimmed = input.trim();
-
-  if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) {
-    return trimmed;
-  }
-
-  try {
-    const url = new URL(trimmed);
-    const host = url.hostname.replace(/^www\./, '');
-
-    if (host === 'youtu.be') {
-      const id = url.pathname.split('/').filter(Boolean)[0];
-      return id && /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
-    }
-
-    if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'youtube-nocookie.com') {
-      const v = url.searchParams.get('v');
-      if (v && /^[a-zA-Z0-9_-]{11}$/.test(v)) return v;
-
-      const parts = url.pathname.split('/').filter(Boolean);
-      const markerIndex = parts.findIndex((p) => ['embed', 'shorts', 'live', 'v'].includes(p));
-      if (markerIndex !== -1 && parts[markerIndex + 1]) {
-        const candidate = parts[markerIndex + 1];
-        return /^[a-zA-Z0-9_-]{11}$/.test(candidate) ? candidate : null;
-      }
-    }
-  } catch {
-    return null;
-  }
-
-  return null;
-}
 
 /**
  * Draws subtle Matrix-style falling characters on the background canvas.
@@ -154,43 +104,7 @@ function resolveNickname() {
 }
 
 /**
- * Renders a YouTube video slot (or placeholder if empty/invalid).
- */
-function renderVideoSlot(slotKey, rawLink) {
-  const iframe = document.getElementById(`iframe-${slotKey}`);
-  const placeholder = document.getElementById(`placeholder-${slotKey}`);
-  const status = document.getElementById(`status-${slotKey}`);
-  const input = document.getElementById(`input-${slotKey}`);
-
-  if (!iframe || !placeholder || !status || !input) return;
-
-  const videoId = extractYouTubeId(rawLink);
-  if (rawLink) {
-    input.value = rawLink;
-  }
-
-  if (videoId) {
-    iframe.src = `https://www.youtube.com/embed/${videoId}`;
-    iframe.hidden = false;
-    placeholder.hidden = true;
-    status.textContent = `Video faol (ID: ${videoId})`;
-    status.style.color = '#00ff9d';
-  } else {
-    iframe.removeAttribute('src');
-    iframe.hidden = true;
-    placeholder.hidden = false;
-    if (rawLink && rawLink.trim() !== '') {
-      status.textContent = 'YouTube linki noto‘g‘ri formatda. To‘g‘ri YouTube URL kiriting.';
-      status.style.color = '#ff4d6d';
-    } else {
-      status.textContent = 'Hali link kiritilmagan.';
-      status.style.color = '';
-    }
-  }
-}
-
-/**
- * Initializes Page 2 (Dashboard: Tools, Gallery, Videos).
+ * Initializes Page 2 (Dashboard: Tools & Gallery).
  */
 function initDashboardPage() {
   const nickname = resolveNickname();
@@ -278,36 +192,6 @@ function initDashboardPage() {
   }
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeLightbox();
-  });
-
-  // Initialize 2 YouTube Video Slots
-  ['video1', 'video2'].forEach((slotKey) => {
-    const saved = localStorage.getItem(STORAGE_KEYS[slotKey]);
-    const initialLink = saved !== null ? saved : DEFAULT_VIDEOS[slotKey];
-    renderVideoSlot(slotKey, initialLink);
-
-    const saveBtn = document.querySelector(`[data-save-video="${slotKey}"]`);
-    const clearBtn = document.querySelector(`[data-clear-video="${slotKey}"]`);
-    const input = document.getElementById(`input-${slotKey}`);
-
-    if (saveBtn && input) {
-      saveBtn.addEventListener('click', () => {
-        const raw = input.value.trim();
-        const validId = extractYouTubeId(raw);
-        if (validId) {
-          localStorage.setItem(STORAGE_KEYS[slotKey], raw);
-        }
-        renderVideoSlot(slotKey, raw);
-      });
-    }
-
-    if (clearBtn && input) {
-      clearBtn.addEventListener('click', () => {
-        input.value = '';
-        localStorage.removeItem(STORAGE_KEYS[slotKey]);
-        renderVideoSlot(slotKey, DEFAULT_VIDEOS[slotKey]);
-      });
-    }
   });
 }
 
