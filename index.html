@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberHub // Tizimga kirish</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="login-body" data-page="login">
+  <canvas id="matrix-bg" aria-hidden="true"></canvas>
+
+  <main class="login-wrapper">
+    <section class="terminal-card" aria-labelledby="login-heading">
+      <div class="terminal-topbar">
+        <div class="terminal-dots" aria-hidden="true">
+          <span class="dot-red"></span>
+          <span class="dot-yellow"></span>
+          <span class="dot-green"></span>
+        </div>
+        <span class="terminal-title">root@kali-portal:~# ./auth.sh</span>
+      </div>
+
+      <div class="terminal-content">
+        <div class="cyber-badge">
+          <span class="pulse-dot"></span>
+          <span>Ethical Hacking &amp; Kali Portal</span>
+        </div>
+
+        <h1 id="login-heading" class="login-title">
+          Xush kelibsiz, <span class="gradient-text">Operator</span>
+        </h1>
+        <p class="login-subtitle">
+          2-sahifadagi Kali Linux, Nmap, Whois qo‘llanmalari, rasmlar va video darslarni ochish uchun nikneymingizni kiriting.
+        </p>
+
+        <div class="boot-log" aria-live="polite">
+          <p>[ <span class="ok">OK</span> ] Kali Linux bilimlar bazasi yuklandi</p>
+          <p>[ <span class="ok">OK</span> ] Nmap &amp; Whois modullari tayyor</p>
+          <p>[ <span class="ok">OK</span> ] Kiberxavfsizlik galereyasi va 2 ta video slot faol</p>
+        </div>
+
+        <form id="login-form" novalidate>
+          <label for="nickname-input" class="prompt-label">
+            &gt; Nikneymingizni kiriting:
+          </label>
+          <div class="input-group">
+            <span class="input-prefix">@</span>
+            <input
+              id="nickname-input"
+              name="nickname"
+              type="text"
+              placeholder="masalan: cyber_uz"
+              autocomplete="off"
+              maxlength="24"
+              required
+            />
+          </div>
+          <p id="login-error" class="error-text" role="alert"></p>
+
+          <div class="quick-nicks">
+            <span>Tez tanlash:</span>
+            <button type="button" class="nick-chip" data-nick="mr_robot">@mr_robot</button>
+            <button type="button" class="nick-chip" data-nick="kali_uz">@kali_uz</button>
+            <button type="button" class="nick-chip" data-nick="net_hunter">@net_hunter</button>
+          </div>
+
+          <button type="submit" class="btn-primary">
+            <span>Tizimga kirish</span>
+            <span aria-hidden="true">-&gt;</span>
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
